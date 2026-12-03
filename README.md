@@ -12,5 +12,5 @@ Set up a perculiar desktop system
 
     sudo apt update
     sudo apt install git
-    git clone https://git.oxfordfun.com/dvolk/desktop
+    git clone https://github.com/dvolk/desktop
     bash desktop/setup.sh
