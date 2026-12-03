@@ -370,6 +370,29 @@ cat<<'EOF' > .emacs.d/init.el
 (setq howm-directory "~/stuff/howm/")
 (setq howm-menu-lang 'en)
 (global-set-key (kbd "C-c , ,") 'howm-menu)
+
+;; perf
+(setq show-paren-delay 0.05)
+(setq font-lock-maximum-decoration '((t . 2)))
+(setq treesit-font-lock-level 2)
+(setq inhibit-compacting-font-caches t)
+(setq redisplay-skip-fontification-on-input t)
+(setq fast-but-imprecise-scrolling t)
+(setq which-key-idle-delay 0.5)
+(setq tooltip-delay 0.3)
+(setq tooltip-short-delay 0.08)
+(when (boundp 'pgtk-wait-for-event-timeout)
+  (setq pgtk-wait-for-event-timeout 0.001))
+(setq pgtk-use-im-context nil)
+;; Apply to all future frames, including emacsclient frames
+(add-to-list 'default-frame-alist '(wait-for-wm . nil))
+;; Apply immediately to the startup frame if a GUI frame exists
+(when (display-graphic-p)
+  (modify-frame-parameters nil '((wait-for-wm . nil))))
+(setq mouse-highlight nil)
+(setq x-select-enable-clipboard-manager nil)
+(setq x-selection-timeout 100)
+(setq select-active-regions nil)
 EOF
 touch .emacs.d/custom.el
 
