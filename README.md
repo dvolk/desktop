@@ -4,9 +4,7 @@ Set up a perculiar desktop system
 
 ## Requirements
 
-- Debian 12
-- Ubuntu 24.04
-- Ubuntu 25.04
+- Ubuntu 26.04 LTS
 
 ## Running
 
