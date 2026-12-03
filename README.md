@@ -1,6 +1,6 @@
 # desktop
 
-Set up a perculiar desktop system with ansible
+Set up a perculiar desktop system
 
 ## Requirements
 
@@ -11,6 +11,6 @@ Set up a perculiar desktop system with ansible
 ## Running
 
     sudo apt update
-    sudo apt install git ansible
+    sudo apt install git
     git clone https://github.com/dvolk/desktop
     bash desktop/setup.sh
