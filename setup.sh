@@ -60,6 +60,12 @@ cat<<'EOF' > .bashrc
 
 export PROMPT_COMMAND='if [ "$(id -u)" -ne 0 ]; then echo "$(date "+%Y-%m-%d.%H:%M:%S") $(pwd) $(history 1)" >> ~/stuff/logs/bash-history-$(date "+%Y-%m-%d").log; fi;'
 
+shopt -s histappend
+HISTSIZE=999999
+HISTFILESIZE=999999
+HISTCONTROL=ignoreboth
+HISTIGNORE='ls:cd:pwd:history'
+
 if [ -f /usr/share/autojump/autojump.bash ]; then source /usr/share/autojump/autojump.bash; fi
 if [ -f /etc/profile.d/autojump.bash ]; then source /etc/profile.d/autojump.bash; fi
 
@@ -70,6 +76,8 @@ bind 'set completion-ignore-case on'
 alias dev='echo -e "\033]11;#000000\007"' # black term background
 alias prod='echo -e "\033]11;#660000\007"' # red term background
 alias git2ssh='git remote set-url origin "$(git remote get-url origin | sed -E "s#https?://([^/]+)/#git@\1:#")"' # convert github https remote to ssh
+alias q="lxc exec qwentest bash"
+alias l='cd /home/ubuntu/.local/share/openspaceprogram'
 
 be() {
   pod=$(kubectl get pods --no-headers -o custom-columns=:metadata.name | fzf)
