@@ -1526,7 +1526,9 @@ unzip PkgTTC-Iosevka-33.2.3.zip
 # Download scientifica
 wget -nc https://github.com/oppiliappan/scientifica/releases/download/v2.3/scientifica.tar
 echo "f0857869a0e846c6f175dcb853dd1f119ea17a75218e63b7f0736d5a8e1e8a7f  scientifica.tar" | sha256sum -c -
-tar xf scientifica.tar || true
+# the archive stores its dirs 555, so a re-run cannot overwrite them in place
+chmod -R u+w scientifica 2>/dev/null
+tar --overwrite -xf scientifica.tar
 # Download JetBrains Mono
 wget -nc https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
 echo "6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf  JetBrainsMono-2.304.zip" | sha256sum -c -
