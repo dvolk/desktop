@@ -674,7 +674,7 @@ cat <<'EOF' > /tmp/policies.json
             "privacy.donottrackheader.enabled": { "Value": true, "Status": "locked" },
 
             "network.http.referer.XOriginPolicy": { "Value": 2, "Status": "locked" },
-            "network.http.referer.trimmingPolicy ": { "Value": 2, "Status": "locked" },
+            "network.http.referer.trimmingPolicy": { "Value": 2, "Status": "locked" },
             "network.dns.native_https_query": { "Value": true, "Status": "locked" }
 
         },
