@@ -30,7 +30,7 @@ sudo apt -y install docker.io docker-compose libvirt-daemon-system
 sudo apt -y install imagemagick
 
 # archive packages
-sudo apt -y install p7zip unace unar unrar unzip zip xz-utils arj lzip lzop rar rzip unalz p7zip-rar
+sudo apt -y install p7zip unace unar unrar unzip zip xz-utils arj lzip lzop rar rzip unalz
 
 # misc packages
 sudo apt -y install jq rsync git tmux htop iotop bmon powertop lsof ncdu aria2 bzip2 fzf parallel rdate sqlite3 tig tshark apt-file autojump bc curl dict-gcide dictd ranger smartmontools lshw m4 pwgen sshfs tree ufw w3m lynx wget whois ngrep rtorrent ncompress rpm2cpio ncal expect figlet screenfetch mutt bear
@@ -113,6 +113,11 @@ cat<<'EOF' > ~/.git/config
     name = Denis Volk
 [credential]
     helper = store
+EOF
+
+# wget config
+cat<<'EOF' > ~/.wgetrc
+progress = dot:giga
 EOF
 
 # tmux config
@@ -657,7 +662,6 @@ cat <<'EOF' > /tmp/policies.json
         "AutofillAddressEnabled": false,
         "AutofillCreditCardEnabled": false,
         "DisableSetDesktopBackground": true,
-        "DownloadDirectory": "${home}/Downloads",
         "PromptForDownloadLocation": false,
         "NoDefaultBookmarks": true,
         "SkipTermsOfUse": true,
@@ -673,6 +677,7 @@ cat <<'EOF' > /tmp/policies.json
             "browser.altClickSave": { "Value": true, "Status": "locked" },
             "ui.key.menuAccessKeyFocuses": { "Value": false, "Status": "locked" },
             "dom.security.https_only_mode_ever_enabled": { "Value": true, "Status": "locked" },
+            "browser.tabs.splitView.enabled": { "Value": false, "Status": "locked" },
 
             "full-screen-api.ignore-widgets": { "Value": true, "Status": "locked" },
 
@@ -1521,7 +1526,7 @@ unzip PkgTTC-Iosevka-33.2.3.zip
 # Download scientifica
 wget -nc https://github.com/oppiliappan/scientifica/releases/download/v2.3/scientifica.tar
 echo "f0857869a0e846c6f175dcb853dd1f119ea17a75218e63b7f0736d5a8e1e8a7f  scientifica.tar" | sha256sum -c -
-tar xf scientifica.tar
+tar xf scientifica.tar || true
 # Download JetBrains Mono
 wget -nc https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip
 echo "6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf  JetBrainsMono-2.304.zip" | sha256sum -c -
